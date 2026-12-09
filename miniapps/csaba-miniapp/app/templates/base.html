@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Overview{% endblock %} · CloudBudget</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span aria-hidden="true">€</span> CloudBudget</a>
+  </div></header>
+  <main class="shell">{% block content %}{% endblock %}</main>
+</body>
+</html>

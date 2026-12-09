@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements.txt
+!app.py
+!storage.py
+!azure_storage.py
+!static/
+!static/dashboard.css
+!static/dashboard.js
+!templates/
+!templates/base.html
+!templates/dashboard.html
+!templates/error.html
+!templates/form.html

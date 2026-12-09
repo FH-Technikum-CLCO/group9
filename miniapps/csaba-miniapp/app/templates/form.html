@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% macro field(label, name, type='text') %}
+<label for="{{ name }}">{{ label }}</label>
+<input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ values[name] }}" required
+       {% if name == 'amount' %}inputmode="decimal" placeholder="0.00"{% endif %}
+       {% if name == 'description' %}maxlength="120"{% endif %}
+       {% if name in errors %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}>
+{{ field_error(name) }}
+{% endmacro %}
+{% macro field_error(name) %}
+{% if name in errors %}<p class="field-error" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}
+{% endmacro %}
+{% block content %}
+<section class="card form-card">
+  <h1>{{ title }}</h1>
+  {% if budget_month %}<p class="muted">Budget for {{ budget_month }}</p>{% endif %}
+  {% if errors %}<p class="field-error" role="alert">Check the highlighted fields and try again.</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if not budget_month %}{{ field('Description', 'description') }}{% endif %}
+    {{ field('Amount (EUR)', 'amount') }}
+    {% if not budget_month %}
+      <label for="category">Category</label>
+      <select id="category" name="category" required {% if 'category' in errors %}aria-invalid="true" aria-describedby="category-error"{% endif %}>
+        <option value="">Choose a category</option>
+        {% for name in categories %}<option {{ 'selected' if name == values.category }}>{{ name }}</option>{% endfor %}
+      </select>
+      {{ field_error('category') }}
+      {{ field('Date', 'date', 'date') }}
+    {% endif %}
+    <div class="form-actions"><button class="button primary" type="submit">Save {{ 'budget' if budget_month else 'expense' }}</button><a href="{{ back }}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}
